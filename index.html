@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SideOut Recruiting — Business Proposition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy-900:#1a2332;--navy-800:#243044;--navy-700:#2d3d56;--navy-600:#3a4f6e;--navy-500:#4a6589;
+  --amber-500:#f59e0b;--amber-400:#fbbf24;--amber-300:#fcd34d;--amber-100:#fef3c7;--amber-50:#fffbeb;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;
+  --gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;
+  --green-500:#22c55e;--green-100:#dcfce7;--red-500:#ef4444;--red-100:#fee2e2;--blue-500:#3b82f6;--blue-100:#dbeafe;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--gray-800);line-height:1.6;background:#fff}
+.container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-700) 100%);color:#fff;padding:80px 0 60px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:80px;background:linear-gradient(to top right,#fff 49.5%,transparent 50.5%)}
+.hero-badge{display:inline-block;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);color:var(--amber-400);font-size:13px;font-weight:600;padding:6px 16px;border-radius:100px;margin-bottom:24px;letter-spacing:0.5px}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.1;margin-bottom:16px;max-width:700px}
+.hero h1 span{color:var(--amber-400)}
+.hero .subtitle{font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,0.75);max-width:600px;margin-bottom:32px;line-height:1.5}
+.hero .tagline{font-size:15px;color:var(--amber-300);font-weight:500;font-style:italic}
+
+/* Nav */
+.sticky-nav{position:sticky;top:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200);z-index:100;padding:0}
+.sticky-nav .container{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:12px 24px;-webkit-overflow-scrolling:touch}
+.sticky-nav a{font-size:13px;font-weight:500;color:var(--gray-500);text-decoration:none;white-space:nowrap;padding:6px 12px;border-radius:6px;transition:all 0.15s}
+.sticky-nav a:hover{color:var(--navy-800);background:var(--gray-100)}
+
+/* Sections */
+section{padding:64px 0}
+section:nth-child(even){background:var(--gray-50)}
+.section-label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-500);margin-bottom:8px}
+.section-title{font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--navy-900);margin-bottom:12px}
+.section-desc{font-size:16px;color:var(--gray-600);max-width:640px;margin-bottom:40px}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:28px;transition:box-shadow 0.2s}
+.card:hover{box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.card-icon.navy{background:rgba(26,35,50,0.08);color:var(--navy-800)}
+.card-icon.amber{background:var(--amber-100);color:var(--amber-500)}
+.card-icon.green{background:var(--green-100);color:var(--green-500)}
+.card-icon.blue{background:var(--blue-100);color:var(--blue-500)}
+.card h3{font-size:17px;font-weight:600;color:var(--navy-900);margin-bottom:8px}
+.card p{font-size:14px;color:var(--gray-600);line-height:1.55}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--gray-200);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead{background:var(--navy-900);color:#fff}
+th{padding:14px 20px;text-align:left;font-weight:600;font-size:13px;letter-spacing:0.3px}
+td{padding:14px 20px;border-top:1px solid var(--gray-100)}
+tbody tr:hover{background:var(--gray-50)}
+.highlight-row{background:var(--amber-50) !important;font-weight:600}
+
+/* Stat blocks */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:32px 0}
+.stat{text-align:center;padding:28px 20px;background:#fff;border:1px solid var(--gray-200);border-radius:12px}
+.stat .number{font-size:36px;font-weight:800;color:var(--navy-900)}
+.stat .label{font-size:13px;color:var(--gray-500);margin-top:4px;font-weight:500}
+
+/* Callout */
+.callout{border-left:4px solid var(--amber-500);background:var(--amber-50);padding:20px 24px;border-radius:0 10px 10px 0;margin:28px 0;font-size:15px;color:var(--navy-800)}
+.callout strong{color:var(--navy-900)}
+.callout.navy{border-color:var(--navy-700);background:rgba(26,35,50,0.04)}
+.callout.green{border-color:var(--green-500);background:var(--green-100)}
+
+/* Pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:32px}
+.price-card{background:#fff;border:2px solid var(--gray-200);border-radius:16px;padding:36px;position:relative}
+.price-card.featured{border-color:var(--amber-500);box-shadow:0 4px 32px rgba(245,158,11,0.12)}
+.price-card.featured::before{content:'RECOMMENDED';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--amber-500);color:var(--navy-900);font-size:11px;font-weight:700;padding:4px 16px;border-radius:100px;letter-spacing:0.5px}
+.price-card h3{font-size:22px;font-weight:700;color:var(--navy-900)}
+.price-card .price{font-size:42px;font-weight:800;color:var(--navy-900);margin:12px 0 4px}
+.price-card .price span{font-size:16px;font-weight:500;color:var(--gray-500)}
+.price-card .annual{font-size:13px;color:var(--gray-500);margin-bottom:24px}
+.price-card ul{list-style:none;padding:0}
+.price-card li{padding:8px 0;font-size:14px;color:var(--gray-700);display:flex;align-items:flex-start;gap:10px}
+.price-card li::before{content:'';display:inline-block;width:18px;height:18px;min-width:18px;border-radius:50%;margin-top:2px}
+.price-card li.yes::before{background:var(--green-500);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--green-500)}
+.price-card li.no::before{background:var(--gray-300);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--gray-300)}
+
+/* Loop diagram */
+.loop{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:36px 0;padding:32px;background:var(--navy-900);border-radius:16px;color:#fff}
+.loop-step{background:var(--navy-700);padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;text-align:center}
+.loop-step small{display:block;font-weight:400;font-size:11px;color:rgba(255,255,255,0.6);margin-top:2px}
+.loop-arrow{color:var(--amber-400);font-size:20px;font-weight:700}
+
+/* Timeline */
+.timeline{position:relative;padding-left:36px;margin:32px 0}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--gray-200)}
+.timeline-item{position:relative;padding-bottom:32px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;left:-36px;top:4px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.timeline-dot.phase0{background:var(--gray-400)}
+.timeline-dot.phase1{background:var(--blue-500)}
+.timeline-dot.phase15{background:var(--amber-500)}
+.timeline-dot.phase2{background:var(--green-500)}
+.timeline-dot.phase3{background:var(--navy-700)}
+.timeline-dot.phase4{background:var(--navy-900)}
+.timeline-item h4{font-size:16px;font-weight:700;color:var(--navy-900);margin-bottom:4px}
+.timeline-item .time{font-size:13px;color:var(--amber-500);font-weight:600;margin-bottom:8px}
+.timeline-item p{font-size:14px;color:var(--gray-600);line-height:1.55}
+
+/* Channel cards */
+.channel-num{font-size:48px;font-weight:800;color:var(--amber-100);line-height:1;margin-bottom:8px}
+
+/* Footer */
+.footer{background:var(--navy-900);color:rgba(255,255,255,0.6);padding:48px 0;text-align:center;font-size:14px}
+.footer strong{color:var(--amber-400)}
+
+/* Responsive */
+@media(max-width:640px){
+  section{padding:40px 0}
+  .hero{padding:48px 0 40px}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .loop{flex-direction:column}
+  .loop-arrow{transform:rotate(90deg)}
+}
+
+/* Print */
+@media print{
+  .sticky-nav{display:none}
+  section{padding:24px 0;break-inside:avoid}
+  .hero::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+<div class="container">
+  <div class="hero-badge">BUSINESS PROPOSITION & MVP ROADMAP</div>
+  <h1>SideOut <span>Recruiting</span></h1>
+  <p class="subtitle">A guided self-service platform that turns volleyball athletes and their families into effective, professional recruiters &mdash; at a price point anyone can afford.</p>
+  <p class="tagline">"TurboTax for college volleyball recruiting."</p>
+</div>
+</header>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+<div class="container">
+  <a href="#opportunity">Opportunity</a>
+  <a href="#market">Market</a>
+  <a href="#competitive">Competitive</a>
+  <a href="#revenue">Revenue</a>
+  <a href="#gtm">Go-to-Market</a>
+  <a href="#product">Product</a>
+  <a href="#data">Data Strategy</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#metrics">Metrics</a>
+  <a href="#compliance">Compliance</a>
+</div>
+</nav>
+
+<!-- OPPORTUNITY -->
+<section id="opportunity">
+<div class="container">
+  <div class="section-label">The Opportunity</div>
+  <div class="section-title">500,000+ club volleyball players. Almost no real guidance.</div>
+  <div class="section-desc">Existing platforms charge premium prices for generic "exposure" that produces minimal results. No platform prepares athletes to recruit <em>well</em>. They all sell visibility. None sell competence.</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="number">500K+</div><div class="label">Club volleyball players in the U.S.</div></div>
+    <div class="stat"><div class="number">$500–$3K</div><div class="label">What families pay for generic exposure</div></div>
+    <div class="stat"><div class="number">~5%</div><div class="label">Typical cold outreach reply rate</div></div>
+    <div class="stat"><div class="number">0</div><div class="label">Platforms that enforce email quality</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>Why now:</strong> The volume of recruiting emails hitting college coaches has exploded. Mass-blast emails aren't just ineffective &mdash; they're a negative signal. Coaches use them as a filter. Personalized, well-researched outreach is the only outreach that gets read. No platform is built for this.
+  </div>
+
+  <div class="card-grid" style="margin-top:32px">
+    <div class="card">
+      <div class="card-icon navy">&#127947;</div>
+      <h3>Why You</h3>
+      <p>Played college volleyball. Parenting a daughter through recruiting right now. Coaching and still active. Deep trust network with families and programs. Systems thinker who can build.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon amber">&#128161;</div>
+      <h3>The Insight</h3>
+      <p>Coaches are drowning in low-effort emails. The transfer portal made roster management volatile. Demonstrated interest and loyalty signals now carry real weight in recruiting decisions.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TARGET MARKET -->
+<section id="market">
+<div class="container">
+  <div class="section-label">Target Market</div>
+  <div class="section-title">Four segments, one platform</div>
+  <div class="section-desc">Customer lifecycle: 12&ndash;36 months. Massive retention opportunity with natural churn built into the model.</div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Segment</th><th>Age</th><th>Primary Need</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Early Pipeline</strong></td><td>14&ndash;15 (8th&ndash;9th grade)</td><td>Orientation, profile building, long-term planning</td></tr>
+      <tr><td><strong>Active Recruits</strong></td><td>16&ndash;18 (10th&ndash;12th grade)</td><td>Outreach, targeting, coach engagement</td></tr>
+      <tr><td><strong>Parents</strong></td><td>All ages</td><td>Process clarity, progress visibility, confidence</td></tr>
+      <tr><td><strong>Club Players</strong></td><td>14U&ndash;18U</td><td>Structured path from club to college</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</section>
+
+<!-- COMPETITIVE -->
+<section id="competitive">
+<div class="container">
+  <div class="section-label">Competitive Landscape</div>
+  <div class="section-title">The preparation layer that makes everything else work</div>
+  <div class="section-desc">SideOut doesn't replace recruiting platforms. It makes them work.</div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Platform</th><th>Model</th><th>Weakness</th></tr></thead>
+    <tbody>
+      <tr><td><strong>NCSA</strong></td><td>Pay-to-play exposure</td><td>Expensive, generic, mass-market</td></tr>
+      <tr><td><strong>FieldLevel</strong></td><td>Profile hosting</td><td>No guidance, no outreach quality</td></tr>
+      <tr><td><strong>CaptainU</strong></td><td>Matching</td><td>Minimal personalization</td></tr>
+      <tr><td><strong>University Athlete</strong></td><td>Coach-side CRM</td><td>Not athlete-facing</td></tr>
+      <tr><td><strong>Private Consultants</strong></td><td>High-touch advisory</td><td>$2,000&ndash;$10,000+, doesn't scale</td></tr>
+      <tr><td><strong>Social Media / DMs</strong></td><td>Informal outreach</td><td>Unstructured, no tracking, no quality enforcement</td></tr>
+      <tr class="highlight-row"><td><strong>SideOut</strong></td><td>Guided competence system</td><td>Upstream quality filter at $12&ndash;18/mo</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout navy" style="margin-top:28px">
+    <strong>On social media:</strong> Many athletes build initial relationships through DMs. SideOut doesn't compete with this &mdash; it helps athletes follow up informal connections with structured, professional email outreach. Social gets you noticed. SideOut helps you get recruited.
+  </div>
+</div>
+</section>
+
+<!-- REVENUE -->
+<section id="revenue">
+<div class="container">
+  <div class="section-label">Revenue Model</div>
+  <div class="section-title">Affordable pricing. Churn-adjusted math.</div>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Basic</h3>
+      <div class="price">$12<span>/mo</span></div>
+      <div class="annual">$120/year (save $24)</div>
+      <ul>
+        <li class="yes">Profile builder</li>
+        <li class="yes">School filters &amp; browsing</li>
+        <li class="yes">Email templates</li>
+        <li class="yes">Send tracking</li>
+        <li class="yes">Video quality checklist</li>
+        <li class="yes">15 contacts/month</li>
+        <li class="no">Readiness Score</li>
+        <li class="no">Personalization enforcement</li>
+        <li class="no">Advanced matching</li>
+        <li class="no">Email sequences</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <h3>Guided</h3>
+      <div class="price">$18<span>/mo</span></div>
+      <div class="annual">$180/year (save $36)</div>
+      <ul>
+        <li class="yes">Everything in Basic</li>
+        <li class="yes">Readiness Score (0&ndash;100)</li>
+        <li class="yes">Personalization enforcement</li>
+        <li class="yes">Advanced school matching</li>
+        <li class="yes">Multi-touch email sequences</li>
+        <li class="yes">Follow-up scheduling engine</li>
+        <li class="yes">Response rate analytics</li>
+        <li class="yes">Priority school list</li>
+        <li class="yes">Export-ready profile packets</li>
+        <li class="yes">50 contacts/month</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:48px">
+    <h3 style="font-size:20px;font-weight:700;color:var(--navy-900);margin-bottom:8px">Revenue Projections (Churn-Adjusted)</h3>
+    <p style="font-size:14px;color:var(--gray-600);margin-bottom:20px">Based on 75% annual retention, 50 new families/month acquisition, $15/mo average revenue.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Month</th><th>Total Acquired</th><th>Churned</th><th>Active</th><th>MRR</th></tr></thead>
+      <tbody>
+        <tr><td>6</td><td>300</td><td>~25</td><td>~275</td><td>$4,125</td></tr>
+        <tr><td>12</td><td>600</td><td>~100</td><td>~500</td><td>$7,500</td></tr>
+        <tr><td>18</td><td>900</td><td>~225</td><td>~675</td><td>$10,125</td></tr>
+        <tr><td>24</td><td>1,200</td><td>~400</td><td>~800</td><td>$12,000</td></tr>
+        <tr class="highlight-row"><td>36</td><td>1,800</td><td>~750</td><td>~1,050</td><td>$15,750</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <strong>To reach $1M ARR</strong> (~$83K MRR / ~5,500 active subscribers), you need ~115 new families/month to offset churn. Annual plans are critical &mdash; annual subscribers churn at roughly half the rate of monthly.
+    </div>
+  </div>
+
+  <div style="margin-top:48px">
+    <h3 style="font-size:20px;font-weight:700;color:var(--navy-900);margin-bottom:16px">Realistic Milestones</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Milestone</th><th>Active Families</th><th>MRR</th><th>ARR</th><th>Timeline</th></tr></thead>
+      <tbody>
+        <tr><td>Validation</td><td>100&ndash;200</td><td>$1.5K&ndash;$3K</td><td>$18K&ndash;$36K</td><td>6 months</td></tr>
+        <tr><td>Traction</td><td>400&ndash;800</td><td>$6K&ndash;$12K</td><td>$72K&ndash;$144K</td><td>18 months</td></tr>
+        <tr><td>Growth</td><td>1,500&ndash;3,000</td><td>$22K&ndash;$45K</td><td>$270K&ndash;$540K</td><td>30 months</td></tr>
+        <tr class="highlight-row"><td>Scale</td><td>4,000&ndash;6,000</td><td>$60K&ndash;$90K</td><td>$720K&ndash;$1.08M</td><td>36&ndash;48 months</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- GO TO MARKET -->
+<section id="gtm">
+<div class="container">
+  <div class="section-label">Go-to-Market</div>
+  <div class="section-title">Organic, high-trust distribution channels</div>
+  <div class="section-desc">At $12&ndash;18/month, CAC must stay under $30. No paid acquisition &mdash; high-trust, low-cost organic channels.</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="channel-num">01</div>
+      <h3>Club Coaches (Primary)</h3>
+      <p>Club coaches are the #1 trusted advisor. Free accounts for coaches, team dashboards, recruiting night workshops, bulk licensing at $8&ndash;10/athlete. Target: 20 club partnerships = 200&ndash;500 families in Year 1.</p>
+    </div>
+    <div class="card">
+      <div class="channel-num">02</div>
+      <h3>Content &amp; SEO</h3>
+      <p>Own high-intent search terms: "how to email a college volleyball coach." 2&ndash;4 articles/month, YouTube shorts, each ending with soft CTA. SEO compounds &mdash; invest early.</p>
+    </div>
+    <div class="card">
+      <div class="channel-num">03</div>
+      <h3>Tournament Presence</h3>
+      <p>Parents at showcases are in active recruiting mode. QR code flyers, organizer partnerships, post-tournament email campaigns. Zero CAC, warm leads.</p>
+    </div>
+    <div class="card">
+      <div class="channel-num">04</div>
+      <h3>Structural Referrals</h3>
+      <p>Every family gets a referral link at signup. 1 free month for both parties. Refer 5 families = free Guided upgrade for 3 months. Visible in parent dashboard from Day 1.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product">
+<div class="container">
+  <div class="section-label">Core Product</div>
+  <div class="section-title">The Recruiting Competence Loop</div>
+  <div class="section-desc">Most platforms: Profile &rarr; Spam &rarr; Hope. SideOut: Profile &rarr; Reality &rarr; Assets &rarr; Precision &rarr; Action.</div>
+
+  <div class="loop">
+    <div class="loop-step">Profile<small>Foundation</small></div>
+    <div class="loop-arrow">&rarr;</div>
+    <div class="loop-step">Assessment<small>Reality</small></div>
+    <div class="loop-arrow">&rarr;</div>
+    <div class="loop-step">Assets<small>Video</small></div>
+    <div class="loop-arrow">&rarr;</div>
+    <div class="loop-step">Outreach<small>Action</small></div>
+    <div class="loop-arrow">&rarr;</div>
+    <div class="loop-step">Tracking<small>Data</small></div>
+    <div class="loop-arrow">&rarr;</div>
+    <div class="loop-step">Refinement<small>Improvement</small></div>
+  </div>
+
+  <div class="card-grid" style="margin-top:40px">
+    <div class="card">
+      <div class="card-icon navy">&#128100;</div>
+      <h3>Profile Builder</h3>
+      <p>Height/reach, position, GPA, test scores, video links, schedule. Completeness score drives engagement. Verified signals build trust.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon amber">&#127919;</div>
+      <h3>Readiness Score (0&ndash;100)</h3>
+      <p>Five domains: profile, academics, video, outreach quality, engagement. No competitor has this. The core differentiator.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon green">&#9993;</div>
+      <h3>Guided Email System</h3>
+      <p><strong>The keystone feature.</strong> Step-by-step builder with personalization enforcement. No send without coach name, program mention, academic interest. Anti-spam controls built in.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">&#128202;</div>
+      <h3>Tracking Dashboard</h3>
+      <p>Mini-CRM: sent, estimated opens, replies, bounces. Follow-up scheduling. Response rate benchmarking. Interest scoring per program.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon navy">&#127979;</div>
+      <h3>School Filters</h3>
+      <p>Division, state, major, size, conference. 500&ndash;1,000 seeded schools. Pipeline view with interest levels from Researching to Committed.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon amber">&#128200;</div>
+      <h3>Self-Assessment</h3>
+      <p>Evidence-based prompts, not "rate yourself 1&ndash;10." Position-specific benchmarks. Fit report: "Your profile matches 68% of athletes who committed to ___ level."</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:32px">
+    <strong>Email Architecture:</strong> Platform sends from <code>outreach@sideoutrecruiting.com</code> with Reply-To set to athlete's personal email. Coaches reply directly to the athlete. Full deliverability strategy (SPF/DKIM/DMARC, domain warm-up, .edu filter testing) documented in technical spec.
+  </div>
+</div>
+</section>
+
+<!-- DATA STRATEGY -->
+<section id="data">
+<div class="container">
+  <div class="section-label">Data Strategy</div>
+  <div class="section-title">School &amp; coach data is infrastructure, not product</div>
+  <div class="section-desc">Inaccurate data erodes trust fast. Coach turnover is high. This is a genuinely hard maintenance problem &mdash; plan for it.</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon navy">&#128194;</div>
+      <h3>MVP Seed</h3>
+      <p>500&ndash;1,000 schools. All D1 (~340), top D2 (~300), sample D3/NAIA/JUCO. NCAA directories + conference websites + athletic pages. Start Week 1 as parallel workstream.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon amber">&#128101;</div>
+      <h3>Crowdsourced Accuracy</h3>
+      <p>Athletes flag incorrect coach info. Bounced emails auto-flag records. Distributed verification layer that improves with every user.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon green">&#128260;</div>
+      <h3>Annual Refresh</h3>
+      <p>Before each recruiting season (August), systematic refresh of coaching staff pages for D1/D2 programs. Future: automated monitoring + database partnerships.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+<div class="container">
+  <div class="section-label">Roadmap</div>
+  <div class="section-title">Phased honestly. Ship the differentiator first.</div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot phase0">0</div>
+      <h4>Concierge Validation</h4>
+      <div class="time">Weeks 1&ndash;4</div>
+      <p>No code. 5&ndash;10 beta families. Google Forms + Docs + Sheets. Measure coach reply rates. Start school data collection. Exit criteria: &ge;60% would pay + measurable improvement in responses.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot phase1">1</div>
+      <h4>Core MVP</h4>
+      <div class="time">Months 1&ndash;2</div>
+      <p>Auth + profile builder + guided email system with personalization enforcement. This IS the product. If the email system doesn't work, nothing else matters. Target: 30&ndash;50 paying users.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot phase15">1.5</div>
+      <h4>Intelligence Layer</h4>
+      <div class="time">Month 3</div>
+      <p>Readiness score v1, follow-up scheduling, school filters with seeded database, basic reporting. Target: 50&ndash;100 paying users.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot phase2">2</div>
+      <h4>Growth Features</h4>
+      <div class="time">Months 4&ndash;8</div>
+      <p>Assessment engine, stats linking, video scoring, multi-touch sequences, advanced matching, platform export tools. Target: 300&ndash;500 users, 70%+ retention.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot phase3">3</div>
+      <h4>Scale</h4>
+      <div class="time">Months 9&ndash;18</div>
+      <p>Roster gap analysis, Program Intelligence Cards, communication benchmarking, club/team licensing, content modules. Target: 1,000+ users.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot phase4">4</div>
+      <h4>Expansion</h4>
+      <div class="time">Year 2+</div>
+      <p>Coach-side visibility, platform partnerships, multi-sport expansion, data licensing, decision support tools, national brand play.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+<div class="container">
+  <div class="section-label">Key Metrics</div>
+  <div class="section-title">What to measure and why</div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Metric</th><th>Why It Matters</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fit accuracy rate</strong></td><td>Core proof &mdash; did athletes target the right programs? % of targets within assessment-recommended division range</td></tr>
+      <tr><td><strong>Improved reply rate vs. baseline</strong></td><td>Platform value &mdash; are SideOut users beating the ~5&ndash;10% national average?</td></tr>
+      <tr><td><strong>Profile completion rate</strong></td><td>Engagement quality and data health</td></tr>
+      <tr><td><strong>Emails sent per user/month</strong></td><td>Platform stickiness</td></tr>
+      <tr><td><strong>Readiness score progression</strong></td><td>Retention driver</td></tr>
+      <tr><td><strong>Monthly churn (by cohort)</strong></td><td>Business health &mdash; monthly vs. annual, Basic vs. Guided</td></tr>
+      <tr><td><strong>Time to first coach response</strong></td><td>Speed of value delivery</td></tr>
+      <tr><td><strong>Club coach referral rate</strong></td><td>Distribution channel health</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout navy" style="margin-top:24px">
+    <strong>On coach reply rate:</strong> Reply rate is partially outside the platform's control. A perfect email from an athlete who doesn't match the program still won't get a response. That's a targeting failure, not a product failure. This is why <strong>fit accuracy</strong> is the co-primary metric.
+  </div>
+</div>
+</section>
+
+<!-- COMPLIANCE -->
+<section id="compliance">
+<div class="container">
+  <div class="section-label">Regulatory & Compliance</div>
+  <div class="section-title">Built responsibly from Day 1</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon navy">&#9878;</div>
+      <h3>NCAA (Bylaw 13.14)</h3>
+      <p>SideOut does NOT contact coaches on behalf of athletes, rate/rank athletes, or distribute profiles en masse. Likely classified as a tool/software platform, not a scouting service. Legal review recommended before launch.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">&#128218;</div>
+      <h3>FERPA</h3>
+      <p>Self-reported academic data only (GPA, test scores, majors). No official school records accessed or stored. Lower-risk category under FERPA.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon green">&#9993;</div>
+      <h3>CAN-SPAM</h3>
+      <p>Athlete-initiated transactional communications. Physical address in footer, no misleading info, honor coach opt-out requests. Every email authorized by the athlete.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon amber">&#128118;</div>
+      <h3>COPPA</h3>
+      <p>Age floor: 14. Parental consent built into account model (parent creates account, invites athlete). Standard encryption and data protection.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px">
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Outcome expectations</strong></td><td>No guarantees. "Improves your process" not "guarantees offers." Clear terms of service.</td></tr>
+      <tr><td><strong>Coach pushback</strong></td><td>Anti-spam controls and personalization enforcement reduce inbox noise. Makes coaches' lives easier.</td></tr>
+      <tr><td><strong>Competition</strong></td><td>Moat: longitudinal data + readiness scoring + personalization enforcement + club coach distribution.</td></tr>
+      <tr><td><strong>Email deliverability</strong></td><td>Domain warm-up, DNS authentication, .edu-specific testing, content reputation management.</td></tr>
+      <tr><td><strong>Data privacy</strong></td><td>TLS + AES encryption, 30-day retention post-deletion, no data sold. Ever.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </div>
+</div>
+</section>
+
+<!-- BOTTOM LINE -->
+<section style="background:var(--navy-900);color:#fff;text-align:center;padding:80px 0">
+<div class="container">
+  <div class="section-label" style="color:var(--amber-400)">The Bottom Line</div>
+  <h2 style="font-size:clamp(24px,3.5vw,36px);font-weight:800;max-width:700px;margin:0 auto 20px;line-height:1.25;color:#fff">Coaches are drowning in low-effort emails. SideOut sends the emails that actually get read.</h2>
+  <p style="font-size:17px;color:rgba(255,255,255,0.65);max-width:560px;margin:0 auto 36px">Not another exposure platform. A recruiting competence system &mdash; at a price point that doesn't exclude anyone.</p>
+  <div style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:24px 32px;max-width:600px;margin:0 auto;text-align:left">
+    <p style="font-size:15px;color:var(--amber-300);font-weight:600;margin-bottom:8px">First action this week:</p>
+    <p style="font-size:15px;color:rgba(255,255,255,0.8);font-style:italic">"If I built a system that helped your daughter send better emails to coaches and actually get responses &mdash; for $12/month &mdash; would you use it?"</p>
+    <p style="font-size:14px;color:rgba(255,255,255,0.5);margin-top:12px">If the answer is yes, you have a business.</p>
+  </div>
+</div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong>SideOut Recruiting</strong> &mdash; Business Proposition & MVP Roadmap</p>
+    <p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.4)">Prepared February 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
